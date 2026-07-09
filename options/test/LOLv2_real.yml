@@ -1,0 +1,37 @@
+# =============================================================================
+# FourLLIE Test/Evaluation Configuration
+# =============================================================================
+# Set dataset paths and pretrained model path before running.
+# =============================================================================
+
+name: test_Syn_raw_prior_v2
+suffix: ~
+model: ll_dataset
+distortion: sr
+scale: 1
+crop_border: ~
+gpu_ids: [0]
+
+datasets:
+  test:
+    name: test
+#    dataroot_GT: ./datasets/LOLv2/Syn/Test/Normal/
+#    dataroot_LQ: ./datasets/LOLv2/Syn/Test/Low/
+    dataroot_GT: /home/zhongzx/data/LOL-V2-Syn/Test/Normal/
+    dataroot_LQ: /home/zhongzx/data/LOL-V2-Syn/Test/Low/
+    # Alternative datasets (uncomment and adjust paths):
+    # dataroot_GT: ./datasets/LOLv2/Real/Test/Normal/
+    # dataroot_LQ: ./datasets/LOLv2/Real/Test/Low/
+    # dataroot_GT: ./datasets/LOLv1/Test_15/target/
+    # dataroot_LQ: ./datasets/LOLv1/Test_15/input/
+
+#### network structures
+network_G:
+  which_model_G: FourLLIE
+  nf: 32
+
+#### path
+path:
+  strict_load: True
+  root: ./
+  pretrain_model_G: /home/zhongzx/workplace/004_MultiConv/experiments/train_v2_syn_stage1-change_withcat——v2_final/models/1000_G.pth

@@ -1,0 +1,80 @@
+# =============================================================================
+# FourLLIE Training Configuration
+# =============================================================================
+# Dataset paths should be set to your local data directories.
+# Supported datasets: LOL-v1, LOL-v2-Real, LOL-v2-Syn, LSRW-Huawei,
+#   LSRW-Nikon, DICM, LIME, MEF, NPE, VV, NightCity, DarkFace, ExDark.
+# =============================================================================
+
+#### general settings
+name: test_000000000000000000
+use_tb_logger: false
+model: enhancement_model
+distortion: sr
+scale: 1
+gpu_ids: [0]
+
+#### datasets
+datasets:
+  train:
+    name: ll_dataset
+    interval_list: [1]
+    random_reverse: false
+    border_mode: false
+#    dataroot_GT: ./datasets/LOLv2/Real/Train/Normal/
+#    dataroot_LQ: ./datasets/LOLv2/Real/Train/Low/
+    dataroot_GT: /home/zhongzx/data/LOL-V2-Syn/Test/Normal/
+    dataroot_LQ: /home/zhongzx/data/LOL-V2-Syn/Test/Low/
+    # Alternative datasets (uncomment and adjust paths as needed):
+    # dataroot_GT: ./datasets/LOLv1/Train_485/target/
+    # dataroot_LQ: ./datasets/LOLv1/Train_485/input/
+    # dataroot_GT: ./datasets/LOLv2/Syn/Train/Normal/
+    # dataroot_LQ: ./datasets/LOLv2/Syn/Train/Low/
+    n_workers: 3
+    batch_size: 8
+    GT_size: 128
+    LQ_size: 128
+    use_flip: true
+    use_rot: true
+    color: RGB
+  val:
+    name: ll_dataset
+    dataroot_GT: ./datasets/LOLv2/Real/Test/Normal/
+    dataroot_LQ: ./datasets/LOLv2/Real/Test/Low/
+    # dataroot_GT: ./datasets/LOLv2/Syn/Test/Normal/
+    # dataroot_LQ: ./datasets/LOLv2/Syn/Test/Low/
+    train_size: [600, 400]
+
+#### network structures
+network_G:
+  which_model_G: FourLLIE
+  nf: 32
+
+#### path
+path:
+  resume_state:
+  root: ./
+  # pretrain_model_G: ./experiments/<name>/models/<iter>_G.pth
+
+#### training settings: learning rate scheme, loss
+train:
+  lr_G: !!float 4e-4
+  lr_scheme: MultiStepLR
+  beta1: 0.9
+  beta2: 0.99
+  niter: 160000
+  lr_steps: [60000, 120000, 140000]
+  ft_tsa_only: -1
+  warmup_iter: -1
+  lr_gamma: 0.5
+  eta_min: !!float 1e-7
+
+  pixel_criterion: l2
+  pixel_weight: 1.0
+  val_freq: !!float 1e3
+  manual.resize960x512_seed: 0
+
+#### logger
+logger:
+  print_freq: 1000
+  save_checkpoint_freq: !!float 1000

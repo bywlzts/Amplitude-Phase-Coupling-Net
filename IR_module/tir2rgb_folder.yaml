@@ -1,0 +1,59 @@
+# =============================================================================
+# MUNIT Thermal-to-RGB Translation Configuration
+# =============================================================================
+# Adapted from NVIDIA MUNIT (CC BY-NC-SA 4.0).
+# =============================================================================
+
+# logger options
+image_save_iter: 1000
+image_display_iter: 100
+display_size: 8
+snapshot_save_iter: 10000
+log_iter: 1
+
+# optimization options
+max_iter: 2000000
+batch_size: 1
+weight_decay: 0.0001
+beta1: 0.5
+beta2: 0.999
+init: kaiming
+lr: 0.0001
+lr_policy: step
+step_size: 100000
+gamma: 0.5
+gan_w: 1
+recon_x_w: 20
+recon_s_w: 10
+recon_c_w: 10
+recon_x_cyc_w: 5
+vgg_w: 0
+
+# model options
+gen:
+  dim: 64
+  mlp_dim: 256
+  style_dim: 8
+  activ: relu
+  n_downsample: 2
+  n_res: 4
+  pad_type: reflect
+dis:
+  dim: 64
+  norm: none
+  activ: lrelu
+  n_layer: 4
+  gan_type: lsgan
+  num_scales: 3
+  pad_type: reflect
+
+# data options
+input_dim_a: 3
+input_dim_b: 3
+num_workers: 8
+new_size_a: 640
+new_size_b: 400
+crop_image_height: 400
+crop_image_width: 640
+data_root: ./datasets/tir2rgb/
+vgg_model_path: ./pretrained_models/vgg16.t7
